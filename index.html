@@ -202,5 +202,5 @@ else if(a=='pt2')form('নামাজের সময় (ফজর, যোহ�
 else if(a=='ex')dl(new Blob([JSON.stringify(S)],{type:'application/json'}),'coaching-backup.json')});
 
 apply();render();
-if(S.set.lk){const l=document.createElement('div');l.id='lk';l.innerHTML=`<img src="${S.set.lg||A.logo}" alt=""><h2>কোচিং ক্যাপ</h2><button class="b p" id="ul">আঙুলের ছাপ দিয়ে খুলুন</button>`;document.body.append(l);$('#ul').onclick=unlock;unlock()}
+if(S.set.lk){const l=document.createElement('div');l.id='lk';l.innerHTML=`<img src="${S.set.lg||A.logo}" alt=""><h2>কোচিং ক্যাপ</h2><button class="b p" id="ul">আঙুলের ছাপ দিয়ে খুলুন</button><button class="b" id="ur">লক কাজ করছে না? লক বন্ধ করুন</button>`;document.body.append(l);$('#ul').onclick=unlock;$('#ur').onclick=()=>{const u=$('#ur');if(u.dataset.c){delete S.set.lk;save();$('#lk').remove();toast('ফিঙ্গার লক বন্ধ হয়েছে। প্রয়োজন হলে সেটিং থেকে আবার চালু করুন।');render()}else{u.dataset.c=1;u.textContent='নিশ্চিত? আবার টিপ দিন'}};unlock()}
 </script><!--PWA--><script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script><!--/PWA--></body></html>
